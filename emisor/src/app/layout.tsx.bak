@@ -1,0 +1,27 @@
+import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import "./globals.css";
+import { Toaster } from 'components/ui/toaster';
+import EmisorLayout from 'components/EmisorLayout';
+
+const inter = Inter({ subsets: ["latin"] });
+
+export const metadata: Metadata = {
+  title: "Emisor",
+  description: "Plataforma de streaming para emisores",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="es">
+      <body className={inter.className}>
+        <EmisorLayout>{children}</EmisorLayout>
+        <Toaster />
+      </body>
+    </html>
+  );
+}
